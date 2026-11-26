@@ -1,0 +1,211 @@
+[
+  {
+    "request_id": "limits",
+    "op": "configure",
+    "args": {
+      "byte_capacity": 9,
+      "body_limit": 3
+    }
+  },
+  {
+    "request_id": "reserve",
+    "op": "reserve",
+    "args": {
+      "body": "purchase",
+      "length": 6
+    }
+  },
+  {
+    "request_id": "pressure",
+    "op": "reserve",
+    "args": {
+      "body": "other",
+      "length": 4
+    }
+  },
+  {
+    "request_id": "gap",
+    "op": "append",
+    "args": {
+      "body": "purchase",
+      "offset": 3,
+      "data_hex": "543d37"
+    }
+  },
+  {
+    "request_id": "front",
+    "op": "append",
+    "args": {
+      "body": "purchase",
+      "offset": 0,
+      "data_hex": "434152"
+    }
+  },
+  {
+    "request_id": "tail",
+    "op": "append",
+    "args": {
+      "body": "purchase",
+      "offset": 3,
+      "data_hex": "543d37"
+    }
+  },
+  {
+    "request_id": "sealed",
+    "op": "seal",
+    "args": {
+      "body": "purchase",
+      "sha256": "dd861d4fad7a7c9cc0456b600e2095f98540c92a3d7594da3620a10f2f3d1b47"
+    }
+  },
+  {
+    "request_id": "primary",
+    "op": "begin",
+    "args": {
+      "attempt": "primary",
+      "body": "purchase",
+      "upstream": "east"
+    }
+  },
+  {
+    "request_id": "first-slice",
+    "op": "pull",
+    "args": {
+      "attempt": "primary",
+      "offset": 0,
+      "max_bytes": 4
+    }
+  },
+  {
+    "request_id": "breakdown",
+    "op": "close",
+    "args": {
+      "attempt": "primary",
+      "disposition": "failed",
+      "reason": "link-lost"
+    }
+  },
+  {
+    "request_id": "direct",
+    "op": "grant",
+    "args": {
+      "grant": "direct",
+      "issuer": "transport-control",
+      "policy": "wire-only",
+      "upstream": "west"
+    }
+  },
+  {
+    "request_id": "rollback",
+    "op": "grant",
+    "args": {
+      "grant": "rollback",
+      "issuer": "effect-control",
+      "policy": "rollback-backed",
+      "upstream": "recovery"
+    }
+  },
+  {
+    "request_id": "premature",
+    "op": "begin",
+    "args": {
+      "attempt": "retry",
+      "body": "purchase",
+      "predecessor": "primary",
+      "grant": "rollback"
+    }
+  },
+  {
+    "request_id": "wire",
+    "op": "wire",
+    "args": {
+      "attempt": "primary",
+      "observer": "wire:east",
+      "emitted": 4
+    }
+  },
+  {
+    "request_id": "unknown",
+    "op": "effect",
+    "args": {
+      "attempt": "primary",
+      "observer": "ledger:east",
+      "sha256": "dd861d4fad7a7c9cc0456b600e2095f98540c92a3d7594da3620a10f2f3d1b47",
+      "disposition": "unknown",
+      "business_ref": "transaction-7"
+    }
+  },
+  {
+    "request_id": "no-effect-yet",
+    "op": "begin",
+    "args": {
+      "attempt": "retry",
+      "body": "purchase",
+      "predecessor": "primary",
+      "grant": "rollback"
+    }
+  },
+  {
+    "request_id": "confirmed",
+    "op": "effect",
+    "args": {
+      "attempt": "primary",
+      "observer": "ledger:east",
+      "sha256": "dd861d4fad7a7c9cc0456b600e2095f98540c92a3d7594da3620a10f2f3d1b47",
+      "disposition": "rolled_back",
+      "business_ref": "transaction-7"
+    }
+  },
+  {
+    "request_id": "no-wire",
+    "op": "begin",
+    "args": {
+      "attempt": "retry",
+      "body": "purchase",
+      "predecessor": "primary",
+      "grant": "direct"
+    }
+  },
+  {
+    "request_id": "allowed",
+    "op": "begin",
+    "args": {
+      "attempt": "retry",
+      "body": "purchase",
+      "predecessor": "primary",
+      "grant": "rollback"
+    }
+  },
+  {
+    "request_id": "full-replay",
+    "op": "pull",
+    "args": {
+      "attempt": "retry",
+      "offset": 0,
+      "max_bytes": 6
+    }
+  },
+  {
+    "request_id": "delivered",
+    "op": "close",
+    "args": {
+      "attempt": "retry",
+      "disposition": "delivered"
+    }
+  },
+  {
+    "request_id": "retired",
+    "op": "retire",
+    "args": {
+      "body": "purchase"
+    }
+  },
+  {
+    "request_id": "room",
+    "op": "reserve",
+    "args": {
+      "body": "other",
+      "length": 4
+    }
+  }
+]
